@@ -2,7 +2,7 @@
 maintainer=""
 pkgname=device-samsung-r8q
 pkgver=1
-pkgrel=1
+pkgrel=3
 pkgdesc="Samsung S20 Fe 5G"
 url="https://nura.eco"
 arch="aarch64"
@@ -12,11 +12,18 @@ depends="
 	linux-firmware-ath11k
 	linux-firmware-qca
 	linux-postmarketos-qcom-sm8250
+	openssh
 	postmarketos-base
 	soc-qcom
 	"
 makedepends="devicepkg-dev"
+subpackages="$pkgname-openrc $pkgname-systemd"
+install="
+	$pkgname-openrc.post-install
+	$pkgname-openrc.post-upgrade
+	"
 source="
+	80-sshd.preset
 	deviceinfo
 	modules-initfs
 	"
@@ -30,7 +37,23 @@ package() {
 	devicepkg_package $startdir $pkgname
 }
 
+openrc() {
+	install_if="$pkgname=$pkgver-r$pkgrel openrc"
+	depends="openssh-server-common openssh openrc"
+
+	mkdir -p "$subpkgdir"
+}
+
+systemd() {
+	install_if="$pkgname=$pkgver-r$pkgrel systemd"
+	depends="openssh systemd"
+
+	install -Dm644 "$srcdir"/80-sshd.preset \
+		-t "$subpkgdir"/usr/lib/systemd/system-preset/
+}
+
 sha512sums="
-556aa0915cdd1cfc1304be5e4403c9470dfb392df3f41d53f2c310188f5675f520049c7a46cd5f5f7fad9c91fc9d5d9d1e2d0f56665cb8690d258ab54eff7934  deviceinfo
+e6788a261275040ef0af9d4fb4c9a4f5dc9669650755383da34e350b2ab72a3b578bb41eaa62751eafbbe152ddee9ea4f9ce98f6bcccdf34a9c13ec4477833b2  80-sshd.preset
+5cbbb40fa43c87104224ce1505a59741936fe81b27485a2fb304fa48fc60609c36c8f125a90bbaf87f01406f804e79d28f0ba8a51f6785969a3790cf79c18d2c  deviceinfo
 0856cd9ec4c4152fac3316ab6126f4c9a40353d3e1e1111563ec7f55a33c371bac9aaf7d47edcadb776e18d168d1ec2f0b37d323551b50c2ae942cf894c5c5a8  modules-initfs
 "
