@@ -24,3 +24,841 @@
 	firmware-name = "qcom/sm8250/Samsung/r8q/slpi.mbn";
 	status = "okay";
 };
+
+/delete-node/ &{/memory@80000000};
+
+/ {
+	qcom,msm-id = <0x164 0x20001>;
+	qcom,board-id = <0x0 0x0>;
+
+	memory {
+		device_type = "memory";
+		reg = <0x0 0x0 0x0 0x0>;
+	};
+
+	reserved-memory {
+		/delete-node/ memory@80700000;
+		/delete-node/ memory@86200000;
+		/delete-node/ memory@86700000;
+		/delete-node/ memory@86800000;
+		/delete-node/ memory@86810000;
+		/delete-node/ memory@8681a000;
+		/delete-node/ memory@86900000;
+		/delete-node/ memory@86e00000;
+		/delete-node/ memory@87300000;
+		/delete-node/ memory@87800000;
+		/delete-node/ memory@88c00000;
+		/delete-node/ memory@8a100000;
+		/delete-node/ memory@8be00000;
+		/delete-node/ memory@8bf00000;
+
+		memory@80880000 {
+			reg = <0x0 0x80880000 0x0 0x14000>;
+			no-map;
+		};
+
+		r8q_slpi_mem: memory@89200000 {
+			reg = <0x0 0x89200000 0x0 0x1500000>;
+			no-map;
+		};
+
+		r8q_adsp_mem: memory@8a700000 {
+			reg = <0x0 0x8a700000 0x0 0x2c00000>;
+			no-map;
+		};
+
+		r8q_spss_mem: memory@8d300000 {
+			reg = <0x0 0x8d300000 0x0 0x100000>;
+			no-map;
+		};
+
+		r8q_npu_mem: memory@8d400000 {
+			reg = <0x0 0x8d400000 0x0 0x500000>;
+			no-map;
+		};
+
+		r8q_video_mem: memory@8d900000 {
+			reg = <0x0 0x8d900000 0x0 0x500000>;
+			no-map;
+		};
+
+		r8q_cvp_mem: memory@8de00000 {
+			reg = <0x0 0x8de00000 0x0 0x500000>;
+			no-map;
+		};
+
+		r8q_cdsp_mem: memory@8e300000 {
+			reg = <0x0 0x8e300000 0x0 0x1a00000>;
+			no-map;
+		};
+
+		r8q_camera_mem: memory@8fd00000 {
+			reg = <0x0 0x8fd00000 0x0 0x500000>;
+			no-map;
+		};
+
+		r8q_wlan_mem: memory@90200000 {
+			reg = <0x0 0x90200000 0x0 0x100000>;
+			no-map;
+		};
+
+		r8q_ipa_fw_mem: memory@90300000 {
+			reg = <0x0 0x90300000 0x0 0x10000>;
+			no-map;
+		};
+
+		r8q_ipa_gsi_mem: memory@90310000 {
+			reg = <0x0 0x90310000 0x0 0xa000>;
+			no-map;
+		};
+
+		r8q_gpu_mem: memory@9031a000 {
+			reg = <0x0 0x9031a000 0x0 0x2000>;
+			no-map;
+		};
+
+		r8q_cdsp_secure_heap: memory@90400000 {
+			reg = <0x0 0x90400000 0x0 0x600000>;
+			no-map;
+		};
+
+		memory@80603000 {
+			reg = <0x0 0x80603000 0x0 0x25d000>;
+			no-map;
+		};
+
+		memory@9f000000 {
+			reg = <0x0 0x9f000000 0x0 0x800000>;
+			no-map;
+		};
+
+		memory@9f800000 {
+			reg = <0x0 0x9f800000 0x0 0x200000>;
+			no-map;
+		};
+
+		memory@9fb00000 {
+			reg = <0x0 0x9fb00000 0x0 0x1000>;
+			no-map;
+		};
+
+		memory@a0001000 {
+			reg = <0x0 0xa0001000 0x0 0x1000>;
+			no-map;
+		};
+
+		memory@b0100000 {
+			reg = <0x0 0xb0100000 0x0 0x100000>;
+			no-map;
+		};
+
+		memory@b0200000 {
+			reg = <0x0 0xb0200000 0x0 0x200000>;
+			no-map;
+		};
+
+		ramoops@9fa00000 {
+			record-size = <0x40000>;
+		};
+	};
+
+	dtbo-sink {
+		target {
+			status = "disabled";
+			phandle = <0x7fff>;
+		};
+	};
+
+	__symbols__ {
+		S4A = "/dtbo-sink/target";
+		afe = "/dtbo-sink/target";
+		aliases = "/dtbo-sink/target";
+		android_q_fstab = "/dtbo-sink/target";
+		ap2mdm_active = "/dtbo-sink/target";
+		ap2mdm_sleep = "/dtbo-sink/target";
+		apps_rsc = "/dtbo-sink/target";
+		audio_apr = "/dtbo-sink/target";
+		bolero = "/dtbo-sink/target";
+		cam_cci0 = "/dtbo-sink/target";
+		cam_cci1 = "/dtbo-sink/target";
+		cam_sensor_active_rear = "/dtbo-sink/target";
+		cam_sensor_active_rear_aux = "/dtbo-sink/target";
+		cam_sensor_mclk0_active = "/dtbo-sink/target";
+		cam_sensor_mclk0_suspend = "/dtbo-sink/target";
+		cam_sensor_mclk1_active = "/dtbo-sink/target";
+		cam_sensor_mclk1_suspend = "/dtbo-sink/target";
+		cam_sensor_mclk2_active = "/dtbo-sink/target";
+		cam_sensor_mclk2_suspend = "/dtbo-sink/target";
+		cam_sensor_mclk3_active = "/dtbo-sink/target";
+		cam_sensor_mclk3_suspend = "/dtbo-sink/target";
+		cam_sensor_suspend_rear = "/dtbo-sink/target";
+		cam_sensor_suspend_rear_aux = "/dtbo-sink/target";
+		cci0_suspend = "/dtbo-sink/target";
+		cci2_active = "/dtbo-sink/target";
+		cci2_suspend = "/dtbo-sink/target";
+		cci3_suspend = "/dtbo-sink/target";
+		cdsp_secure_heap = "/dtbo-sink/target";
+		clock_camcc = "/dtbo-sink/target";
+		clock_gcc = "/dtbo-sink/target";
+		clock_rpmh = "/dtbo-sink/target";
+		compr = "/dtbo-sink/target";
+		compress = "/dtbo-sink/target";
+		cpu4_isolate = "/dtbo-sink/target";
+		cpu5_isolate = "/dtbo-sink/target";
+		cpu6_isolate = "/dtbo-sink/target";
+		cpu7_isolate = "/dtbo-sink/target";
+		dai_mi2s2 = "/dtbo-sink/target";
+		dcc = "/dtbo-sink/target";
+		disp_rdump_memory = "/dtbo-sink/target";
+		eud = "/dtbo-sink/target";
+		fsa4480 = "/dtbo-sink/target";
+		gpi_dma0 = "/dtbo-sink/target";
+		hostless = "/dtbo-sink/target";
+		intc = "/dtbo-sink/target";
+		kona_snd = "/dtbo-sink/target";
+		loopback = "/dtbo-sink/target";
+		lpass_audio_hw_vote = "/dtbo-sink/target";
+		lpass_core_hw_vote = "/dtbo-sink/target";
+		lsm = "/dtbo-sink/target";
+		mdm0 = "/dtbo-sink/target";
+		mdm2ap_active = "/dtbo-sink/target";
+		mdm2ap_sleep = "/dtbo-sink/target";
+		mdss_dsi0 = "/dtbo-sink/target";
+		mdss_dsi0_pll = "/dtbo-sink/target";
+		mdss_dsi1 = "/dtbo-sink/target";
+		mdss_dsi1_pll = "/dtbo-sink/target";
+		mdss_dsi_phy0 = "/dtbo-sink/target";
+		mdss_dsi_phy1 = "/dtbo-sink/target";
+		mdss_mdp = "/dtbo-sink/target";
+		msm_gpu = "/dtbo-sink/target";
+		msm_imem = "/dtbo-sink/target";
+		nfc_clk_req_active = "/dtbo-sink/target";
+		nfc_clk_req_suspend = "/dtbo-sink/target";
+		nfc_enable_active = "/dtbo-sink/target";
+		nfc_enable_suspend = "/dtbo-sink/target";
+		nfc_int_active = "/dtbo-sink/target";
+		nfc_int_suspend = "/dtbo-sink/target";
+		pcie0 = "/dtbo-sink/target";
+		pcie1 = "/dtbo-sink/target";
+		pcie1_msi = "/dtbo-sink/target";
+		pcie2 = "/dtbo-sink/target";
+		pcm0 = "/dtbo-sink/target";
+		pcm1 = "/dtbo-sink/target";
+		pcm2 = "/dtbo-sink/target";
+		pcm_noirq = "/dtbo-sink/target";
+		pdc = "/dtbo-sink/target";
+		pil_adsp_mem = "/dtbo-sink/target";
+		pil_camera_mem = "/dtbo-sink/target";
+		pil_cdsp_mem = "/dtbo-sink/target";
+		pil_cvp_mem = "/dtbo-sink/target";
+		pil_gpu_mem = "/dtbo-sink/target";
+		pil_ipa_fw_mem = "/dtbo-sink/target";
+		pil_ipa_gsi_mem = "/dtbo-sink/target";
+		pil_npu_mem = "/dtbo-sink/target";
+		pil_slpi_mem = "/dtbo-sink/target";
+		pil_spss_mem = "/dtbo-sink/target";
+		pil_video_mem = "/dtbo-sink/target";
+		pil_wlan_fw_mem = "/dtbo-sink/target";
+		pm8150_l10 = "/dtbo-sink/target";
+		pm8150_l14 = "/dtbo-sink/target";
+		pm8150_l15 = "/dtbo-sink/target";
+		pm8150_l16 = "/dtbo-sink/target";
+		pm8150_l17 = "/dtbo-sink/target";
+		pm8150_l18 = "/dtbo-sink/target";
+		pm8150_l2 = "/dtbo-sink/target";
+		pm8150_l5 = "/dtbo-sink/target";
+		pm8150_l6 = "/dtbo-sink/target";
+		pm8150_l7 = "/dtbo-sink/target";
+		pm8150_l9 = "/dtbo-sink/target";
+		pm8150_s4 = "/dtbo-sink/target";
+		pm8150_s5 = "/dtbo-sink/target";
+		pm8150_s6 = "/dtbo-sink/target";
+		pm8150a_l10 = "/dtbo-sink/target";
+		pm8150a_l11 = "/dtbo-sink/target";
+		pm8150a_l2 = "/dtbo-sink/target";
+		pm8150a_l3 = "/dtbo-sink/target";
+		pm8150a_l4 = "/dtbo-sink/target";
+		pm8150a_l6 = "/dtbo-sink/target";
+		pm8150a_l7 = "/dtbo-sink/target";
+		pm8150a_l9 = "/dtbo-sink/target";
+		pm8150a_s8 = "/dtbo-sink/target";
+		pri_tdm_clk_sleep = "/dtbo-sink/target";
+		pri_tdm_din_sleep = "/dtbo-sink/target";
+		pri_tdm_dout_sleep = "/dtbo-sink/target";
+		pri_tdm_sync_sleep = "/dtbo-sink/target";
+		q6core = "/dtbo-sink/target";
+		qseecom_mem = "/dtbo-sink/target";
+		qseecom_ta_mem = "/dtbo-sink/target";
+		qupv3_0 = "/dtbo-sink/target";
+		qupv3_1 = "/dtbo-sink/target";
+		qupv3_se0_i2c = "/dtbo-sink/target";
+		qupv3_se0_i2c_active = "/dtbo-sink/target";
+		qupv3_se0_i2c_sleep = "/dtbo-sink/target";
+		qupv3_se10_i2c = "/dtbo-sink/target";
+		qupv3_se11_i2c = "/dtbo-sink/target";
+		qupv3_se12_2uart = "/dtbo-sink/target";
+		qupv3_se13_i2c = "/dtbo-sink/target";
+		qupv3_se14_i2c = "/dtbo-sink/target";
+		qupv3_se14_i2c_sleep = "/dtbo-sink/target";
+		qupv3_se15_i2c = "/dtbo-sink/target";
+		qupv3_se16_spi = "/dtbo-sink/target";
+		qupv3_se1_i2c = "/dtbo-sink/target";
+		qupv3_se2_i2c = "/dtbo-sink/target";
+		qupv3_se2_i2c_sleep = "/dtbo-sink/target";
+		qupv3_se5_i2c = "/dtbo-sink/target";
+		qupv3_se6_4uart = "/dtbo-sink/target";
+		qupv3_se7_spi = "/dtbo-sink/target";
+		removed_mem = "/dtbo-sink/target";
+		reserved_memory = "/dtbo-sink/target";
+		routing = "/dtbo-sink/target";
+		sdc2_clk_off = "/dtbo-sink/target";
+		sdc2_clk_on = "/dtbo-sink/target";
+		sdc2_cmd_off = "/dtbo-sink/target";
+		sdc2_cmd_on = "/dtbo-sink/target";
+		sdc2_data_off = "/dtbo-sink/target";
+		sdc2_data_on = "/dtbo-sink/target";
+		sde_dp = "/dtbo-sink/target";
+		sde_dp_usbplug_cc_active = "/dtbo-sink/target";
+		sde_dp_usbplug_cc_suspend = "/dtbo-sink/target";
+		sde_dsi1_active = "/dtbo-sink/target";
+		sde_dsi1_suspend = "/dtbo-sink/target";
+		sde_rscc = "/dtbo-sink/target";
+		sde_te1_active = "/dtbo-sink/target";
+		sde_te1_suspend = "/dtbo-sink/target";
+		sdhc_2 = "/dtbo-sink/target";
+		shared_meta = "/dtbo-sink/target";
+		soc = "/dtbo-sink/target";
+		spmi_bus = "/dtbo-sink/target";
+		spmi_debug_bus = "/dtbo-sink/target";
+		storage_cd = "/dtbo-sink/target";
+		stub_codec = "/dtbo-sink/target";
+		tdm_pri_rx = "/dtbo-sink/target";
+		tdm_pri_tx = "/dtbo-sink/target";
+		thermal_zones = "/dtbo-sink/target";
+		titan_top_gdsc = "/dtbo-sink/target";
+		tlmm = "/dtbo-sink/target";
+		ts_active = "/dtbo-sink/target";
+		ts_int_suspend = "/dtbo-sink/target";
+		ts_reset_suspend = "/dtbo-sink/target";
+		ufs_phy_gdsc = "/dtbo-sink/target";
+		ufshc_mem = "/dtbo-sink/target";
+		ufsphy_mem = "/dtbo-sink/target";
+		usb0 = "/dtbo-sink/target";
+		usb1 = "/dtbo-sink/target";
+		usb2_id_det_default = "/dtbo-sink/target";
+		usb2_phy0 = "/dtbo-sink/target";
+		usb_qmp_dp_phy = "/dtbo-sink/target";
+		va_cdc_dma_0_tx = "/dtbo-sink/target";
+		vendor = "/dtbo-sink/target";
+		voice = "/dtbo-sink/target";
+		voip = "/dtbo-sink/target";
+		wil6210 = "/dtbo-sink/target";
+		wlan = "/dtbo-sink/target";
+	};
+};
+
+&apps_smmu {
+	qcom,skip-init;
+};
+
+&qupv3_id_0 {
+	status = "okay";
+};
+
+&i2c0 {
+	status = "okay";
+	/delete-property/ dmas;
+	/delete-property/ dma-names;
+
+	max77705-muic@25 {
+		compatible = "maxim,max77705-muic";
+		reg = <0x25>;
+	};
+};
+
+&tlmm {
+	sde_dsi_active: sde-dsi-active-state {
+		pins = "gpio82";
+		function = "gpio";
+		drive-strength = <8>;
+		bias-disable;
+	};
+
+	sde_te_active: sde-te-active-state {
+		pins = "gpio66";
+		function = "mdp_vsync";
+		drive-strength = <2>;
+		bias-pull-down;
+	};
+};
+
+&mdss {
+	status = "okay";
+};
+
+&mdss_dsi0 {
+	vdda-supply = <&vreg_l9a_1p2>;
+	status = "okay";
+
+	panel@0 {
+		compatible = "samsung,ea8079b-ams646yb01";
+		reg = <0>;
+		reset-gpios = <&tlmm 82 1>;
+		pinctrl-0 = <&sde_dsi_active &sde_te_active>;
+		pinctrl-names = "default";
+
+		port {
+			panel_in: endpoint {
+				remote-endpoint = <&mdss_dsi0_out>;
+			};
+		};
+	};
+};
+
+&mdss_dsi0_out {
+	data-lanes = <0 1 2 3>;
+	remote-endpoint = <&panel_in>;
+};
+
+&mdss_dsi0_phy {
+	vdds-supply = <&vreg_l5a_0p88>;
+	status = "okay";
+};
+
+&apps_rsc {
+	regulators-0 {
+		vreg_s5a_1p9: smps5 {
+			regulator-name = "vreg_s5a_1p9";
+			regulator-min-microvolt = <1904000>;
+			regulator-max-microvolt = <2000000>;
+			regulator-initial-mode = <0x3>;
+		};
+
+		vreg_s6a_0p95: smps6 {
+			regulator-name = "vreg_s6a_0p95";
+			regulator-min-microvolt = <920000>;
+			regulator-max-microvolt = <1128000>;
+			regulator-initial-mode = <0x3>;
+		};
+	};
+
+	regulators-1 {
+		compatible = "qcom,pm8150l-rpmh-regulators";
+		qcom,pmic-id = "c";
+
+		vdd-s8-supply = <&vph_pwr>;
+
+		vreg_s8c_1p3: smps8 {
+			regulator-name = "vreg_s8c_1p3";
+			regulator-min-microvolt = <1352000>;
+			regulator-max-microvolt = <1352000>;
+			regulator-initial-mode = <0x3>;
+		};
+	};
+};
+
+/ {
+	aliases {
+		serial1 = &uart6;
+	};
+
+	qca6390_pmu: qca6390-pmu {
+		compatible = "qcom,qca6390-pmu";
+		pinctrl-0 = <&bt_en_default>, <&wlan_en_default>;
+		pinctrl-1 = <&bt_en_suspend>, <&wlan_en_suspend>;
+		pinctrl-names = "default", "sleep";
+		vddaon-supply = <&vreg_s6a_0p95>;
+		vddpmu-supply = <&vreg_s6a_0p95>;
+		vddrfa0p95-supply = <&vreg_s6a_0p95>;
+		vddrfa1p3-supply = <&vreg_s8c_1p3>;
+		vddrfa1p9-supply = <&vreg_s5a_1p9>;
+		vddpcie1p3-supply = <&vreg_s8c_1p3>;
+		vddpcie1p9-supply = <&vreg_s5a_1p9>;
+		vddio-supply = <&vreg_s4a_1p8>;
+		wlan-enable-gpios = <&tlmm 90 0>;
+		bt-enable-gpios = <&tlmm 76 0>;
+
+		regulators {
+			vreg_pmu_rfa_cmn: ldo0 {
+				regulator-name = "vreg_pmu_rfa_cmn";
+			};
+
+			vreg_pmu_aon_0p59: ldo1 {
+				regulator-name = "vreg_pmu_aon_0p59";
+			};
+
+			vreg_pmu_wlcx_0p8: ldo2 {
+				regulator-name = "vreg_pmu_wlcx_0p8";
+			};
+
+			vreg_pmu_wlmx_0p85: ldo3 {
+				regulator-name = "vreg_pmu_wlmx_0p85";
+			};
+
+			vreg_pmu_btcmx_0p85: ldo4 {
+				regulator-name = "vreg_pmu_btcmx_0p85";
+			};
+
+			vreg_pmu_rfa_0p8: ldo5 {
+				regulator-name = "vreg_pmu_rfa_0p8";
+			};
+
+			vreg_pmu_rfa_1p2: ldo6 {
+				regulator-name = "vreg_pmu_rfa_1p2";
+			};
+
+			vreg_pmu_rfa_1p7: ldo7 {
+				regulator-name = "vreg_pmu_rfa_1p7";
+			};
+
+			vreg_pmu_pcie_0p9: ldo8 {
+				regulator-name = "vreg_pmu_pcie_0p9";
+			};
+
+			vreg_pmu_pcie_1p8: ldo9 {
+				regulator-name = "vreg_pmu_pcie_1p8";
+			};
+		};
+	};
+};
+
+&tlmm {
+	bt_en_default: bt-default-state {
+		pins = "gpio76";
+		function = "gpio";
+		drive-strength = <16>;
+		bias-pull-up;
+		output-low;
+	};
+
+	bt_en_suspend: bt-suspend-state {
+		pins = "gpio76";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+		output-low;
+	};
+
+	wlan_en_default: wlan-default-state {
+		pins = "gpio90";
+		function = "gpio";
+		drive-strength = <16>;
+		bias-pull-up;
+		output-low;
+	};
+
+	wlan_en_suspend: wlan-suspend-state {
+		pins = "gpio90";
+		function = "gpio";
+		drive-strength = <2>;
+		bias-pull-down;
+		output-low;
+	};
+
+	attn_irq: attn-irq-state {
+		pins = "gpio15";
+		function = "gpio";
+		input-enable;
+		bias-disable;
+	};
+};
+
+&uart6 {
+	status = "okay";
+
+	bluetooth {
+		compatible = "qcom,qca6390-bt";
+		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
+		vddaon-supply = <&vreg_pmu_aon_0p59>;
+		vddbtcmx-supply = <&vreg_pmu_btcmx_0p85>;
+		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+		vddrfa1p7-supply = <&vreg_pmu_rfa_1p7>;
+	};
+};
+
+&qupv3_id_1 {
+	status = "okay";
+};
+
+&qupv3_id_2 {
+	status = "okay";
+};
+
+&gpi_dma0 {
+	dma-channel-mask = <0x7f0>;
+	status = "okay";
+};
+
+&gpi_dma1 {
+	dma-channel-mask = <0x7f0>;
+	status = "okay";
+};
+
+&gpi_dma2 {
+	dma-channel-mask = <0x7f0>;
+	status = "okay";
+};
+
+&i2c5 {
+	status = "disabled";
+};
+
+&i2c11 {
+	status = "okay";
+
+	cs35l41_r: speaker-amp@40 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x40>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <84 8>;
+		reset-gpios = <&tlmm 69 0>;
+		VA-supply = <&vreg_l7a_1p8>;
+		VP-supply = <&vph_pwr>;
+		cirrus,asp-sdout-hiz = <3>;
+		cirrus,boost-peak-milliamp = <4100>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,gpio2-src-select = <4>;
+		cirrus,gpio2-output-enable;
+		sound-name-prefix = "Right";
+		#sound-dai-cells = <1>;
+	};
+
+	cs35l41_l: speaker-amp@41 {
+		compatible = "cirrus,cs35l41";
+		reg = <0x41>;
+		interrupt-parent = <&tlmm>;
+		interrupts = <84 8>;
+		reset-gpios = <&tlmm 75 0>;
+		VA-supply = <&vreg_l7a_1p8>;
+		VP-supply = <&vph_pwr>;
+		cirrus,asp-sdout-hiz = <3>;
+		cirrus,boost-peak-milliamp = <4100>;
+		cirrus,boost-ind-nanohenry = <1000>;
+		cirrus,boost-cap-microfarad = <15>;
+		cirrus,gpio2-src-select = <4>;
+		cirrus,gpio2-output-enable;
+		sound-name-prefix = "Left";
+		#sound-dai-cells = <1>;
+	};
+};
+
+&i2c13 {
+	status = "okay";
+};
+
+&i2c15 {
+	status = "okay";
+};
+
+&apps_rsc {
+	regulators-0 {
+		vreg_l7a_1p8: ldo7 {
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-always-on;
+		};
+
+		vreg_l13a_3p0: ldo13 {
+			regulator-min-microvolt = <3000000>;
+			regulator-max-microvolt = <3000000>;
+			regulator-always-on;
+		};
+
+		vreg_l16a_1p8: ldo16 {
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-always-on;
+		};
+	};
+
+	regulators-1 {
+		vreg_l8c_1p8: ldo8 {
+			regulator-min-microvolt = <1800000>;
+			regulator-max-microvolt = <1800000>;
+			regulator-always-on;
+		};
+	};
+};
+
+/ {
+	ktd2692 {
+		compatible = "kinetic,ktd2692";
+		ctrl-gpios = <&tlmm 126 0>;
+		aux-gpios = <&tlmm 117 0>;
+
+		led {
+			function = "flash";
+			color = <0>;
+			flash-max-timeout-us = <1280000>;
+			flash-max-microamp = <300000>;
+			led-max-microamp = <175000>;
+		};
+	};
+
+	tsp_ldo_en: regulator-tsp-ldo {
+		compatible = "regulator-fixed";
+		regulator-name = "tsp_ldo_en";
+		gpio = <&tlmm 92 0>;
+		enable-active-high;
+		regulator-always-on;
+		regulator-boot-on;
+	};
+
+	i2c_gpio_grip: i2c-gpio-grip {
+		compatible = "i2c-gpio";
+		sda-gpios = <&tlmm 112 6>;
+		scl-gpios = <&tlmm 113 6>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+	};
+
+	i2c_gpio_tsp: i2c-gpio-tsp {
+		compatible = "i2c-gpio";
+		sda-gpios = <&tlmm 12 6>;
+		scl-gpios = <&tlmm 13 6>;
+		#address-cells = <1>;
+		#size-cells = <0>;
+
+		touchscreen@20 {
+			compatible = "zinitix,zt7650";
+			reg = <0x20>;
+			pinctrl-names = "default";
+			pinctrl-0 = <&attn_irq>;
+			interrupts-extended = <&tlmm 15 2>;
+			vcca-supply = <&tsp_ldo_en>;
+			vdd-supply = <&vreg_s4a_1p8>;
+			touchscreen-size-x = <1080>;
+			touchscreen-size-y = <2400>;
+			zinitix,mode = <2>;
+		};
+	};
+};
+
+&adsp {
+	memory-region = <&r8q_adsp_mem>;
+
+	glink-edge {
+		apr {
+			service@3 {
+				/delete-property/ qcom,protection-domain;
+			};
+		};
+	};
+};
+
+&q6afe {
+	/delete-property/ qcom,protection-domain;
+};
+
+&q6afedai {
+	dai@24 {
+		reg = <PRIMARY_TDM_RX_0>;
+		qcom,tdm-sync-mode = <0>;
+		qcom,tdm-sync-src = <1>;
+		qcom,tdm-data-out = <0>;
+		qcom,tdm-invert-sync = <0>;
+		qcom,tdm-data-delay = <1>;
+		qcom,tdm-data-align = <0>;
+	};
+};
+
+&q6asm {
+	/delete-property/ qcom,protection-domain;
+};
+
+&q6asmdai {
+	dai@0 {
+		reg = <0>;
+	};
+	dai@1 {
+		reg = <1>;
+	};
+	dai@2 {
+		reg = <2>;
+	};
+	dai@3 {
+		reg = <3>;
+	};
+};
+
+&q6adm {
+	/delete-property/ qcom,protection-domain;
+};
+
+&slpi {
+	memory-region = <&r8q_slpi_mem>;
+};
+
+&cdsp {
+	memory-region = <&r8q_cdsp_mem>;
+};
+
+&venus {
+	memory-region = <&r8q_video_mem>;
+};
+
+&gpu {
+	zap-shader {
+		memory-region = <&r8q_gpu_mem>;
+	};
+};
+
+&removed_mem {
+	reg = <0x0 0x80b00000 0x0 0x7900000>;
+};
+
+&sound {
+	compatible = "qcom,sm8250-sndcard";
+	model = "Samsung Galaxy S20 FE";
+	pinctrl-0 = <&pri_mi2s_active>;
+	pinctrl-names = "default";
+
+	mm1-dai-link {
+		link-name = "MultiMedia1";
+		cpu {
+			sound-dai = <&q6asmdai 0>;
+		};
+	};
+
+	speaker-dai-link {
+		link-name = "Speaker Playback";
+		codec {
+			sound-dai = <&cs35l41_r 0>, <&cs35l41_l 0>;
+		};
+		cpu {
+			sound-dai = <&q6afedai PRIMARY_TDM_RX_0>;
+		};
+		platform {
+			sound-dai = <&q6routing>;
+		};
+	};
+};
+
+&pcie0 {
+	status = "okay";
+};
+
+&pcie0_phy {
+	vdda-phy-supply = <&vreg_l5a_0p88>;
+	vdda-pll-supply = <&vreg_l9a_1p2>;
+	status = "okay";
+};
+
+&pcieport0 {
+	wifi_0: wifi@0 {
+		compatible = "pci17cb,1101";
+		reg = <0x10000 0x0 0x0 0x0 0x0>;
+
+		vddrfacmn-supply = <&vreg_pmu_rfa_cmn>;
+		vddaon-supply = <&vreg_pmu_aon_0p59>;
+		vddwlcx-supply = <&vreg_pmu_wlcx_0p8>;
+		vddwlmx-supply = <&vreg_pmu_wlmx_0p85>;
+		vddrfa0p8-supply = <&vreg_pmu_rfa_0p8>;
+		vddrfa1p2-supply = <&vreg_pmu_rfa_1p2>;
+		vddrfa1p7-supply = <&vreg_pmu_rfa_1p7>;
+		vddpcie0p9-supply = <&vreg_pmu_pcie_0p9>;
+		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
+	};
+};

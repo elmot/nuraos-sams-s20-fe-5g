@@ -133,6 +133,9 @@ int arm_mmu500_reset(struct arm_smmu_device *smmu)
 	 * prefetcher for the sake of at least 5 known errata.
 	 */
 	for (int i = 0; i < smmu->num_context_banks; ++i) {
+		if (test_bit(i, smmu->context_map) &&
+		    of_property_read_bool(smmu->dev->of_node, "qcom,skip-init"))
+			continue;
 		reg = arm_smmu_cb_read(smmu, i, ARM_SMMU_CB_ACTLR);
 		reg &= ~ARM_MMU500_ACTLR_CPRE;
 		arm_smmu_cb_write(smmu, i, ARM_SMMU_CB_ACTLR, reg);

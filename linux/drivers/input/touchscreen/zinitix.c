@@ -161,6 +161,7 @@ struct bt541_ts_data {
 	u32 keycodes[MAX_SUPPORTED_BUTTON_NUM];
 	int num_keycodes;
 	bool have_versioninfo;
+	bool is_zt7650;
 	u16 chip_revision;
 	u16 firmware_version;
 	u16 regdata_version;
@@ -365,6 +366,42 @@ static int zinitix_send_power_on_sequence(struct bt541_ts_data *bt541)
 	int error;
 	struct i2c_client *client = bt541->client;
 
+	if (bt541->is_zt7650) {
+		error = zinitix_write_u16(client, 0x10f0, 0x0001);
+		if (error) {
+			dev_err(&client->dev,
+				"Failed to send zt7650 power sequence(vcmd enable)\n");
+			return error;
+		}
+		udelay(10);
+
+		error = zinitix_write_cmd(client, 0x14f0);
+		if (error) {
+			dev_err(&client->dev,
+				"Failed to send zt7650 power sequence(intn clear)\n");
+			return error;
+		}
+		udelay(10);
+
+		error = zinitix_write_u16(client, 0x12f0, 0x0001);
+		if (error) {
+			dev_err(&client->dev,
+				"Failed to send zt7650 power sequence(nvm init)\n");
+			return error;
+		}
+		mdelay(2);
+
+		error = zinitix_write_u16(client, 0x11f0, 0x0001);
+		if (error) {
+			dev_err(&client->dev,
+				"Failed to send zt7650 power sequence(program start)\n");
+			return error;
+		}
+		msleep(FIRMWARE_ON_DELAY);
+
+		return 0;
+	}
+
 	error = zinitix_write_u16(client, 0xc000, 0x0001);
 	if (error) {
 		dev_err(&client->dev,
@@ -451,6 +488,57 @@ static irqreturn_t zinitix_ts_irq_handler(int irq, void *bt541_handler)
 	int i;
 
 	memset(&touch_event, 0, sizeof(struct touch_event));
+
+	if (bt541->is_zt7650) {
+		u8 pts[MAX_SUPPORTED_FINGER_NUM][16];
+		u8 left_event;
+
+		memset(pts, 0, sizeof(pts));
+		error = zinitix_read_data(client, 0x0200, pts[0], 16);
+		if (error) {
+			dev_err(&client->dev, "Failed to read zt7650 point info\n");
+			goto out;
+		}
+		if ((pts[0][0] & 0x03) == 0) {
+			left_event = pts[0][7] & 0x0f;
+			if (left_event >= MAX_SUPPORTED_FINGER_NUM)
+				left_event = MAX_SUPPORTED_FINGER_NUM - 1;
+			if (left_event > 0) {
+				error = zinitix_read_data(client, 0x0201, pts[1],
+							  left_event * 16);
+				if (error) {
+					dev_err(&client->dev,
+						"Failed to read zt7650 extra points\n");
+					goto out;
+				}
+			}
+			for (i = 0; i <= left_event; i++) {
+				u8 tid = (pts[i][0] >> 2) & 0x0f;
+				u8 status = (pts[i][0] >> 6) & 0x03;
+				u16 x = (pts[i][1] << 4) | ((pts[i][3] >> 4) & 0x0f);
+				u16 y = (pts[i][2] << 4) | (pts[i][3] & 0x0f);
+
+				if (!status || tid >= MAX_SUPPORTED_FINGER_NUM)
+					continue;
+
+				input_mt_slot(bt541->input_dev, tid);
+				input_mt_report_slot_state(bt541->input_dev,
+							   MT_TOOL_FINGER,
+							   status != 3);
+				if (status != 3) {
+					touchscreen_report_pos(bt541->input_dev,
+							       &bt541->prop,
+							       x, y, true);
+					input_report_abs(bt541->input_dev,
+							 ABS_MT_TOUCH_MAJOR,
+							 pts[i][4]);
+				}
+			}
+			input_mt_sync_frame(bt541->input_dev);
+			input_sync(bt541->input_dev);
+		}
+		goto out;
+	}
 
 	error = zinitix_read_data(bt541->client, ZINITIX_POINT_STATUS_REG,
 				  &touch_event, sizeof(struct touch_event));
@@ -627,6 +715,7 @@ static int zinitix_ts_probe(struct i2c_client *client)
 		return -ENOMEM;
 
 	bt541->client = client;
+	bt541->is_zt7650 = of_device_is_compatible(client->dev.of_node, "zinitix,zt7650");
 	i2c_set_clientdata(client, bt541);
 
 	error = zinitix_init_regulators(bt541);
@@ -745,6 +834,7 @@ static const struct of_device_id zinitix_of_match[] = {
 	{ .compatible = "zinitix,bt541" },
 	{ .compatible = "zinitix,bt548" },
 	{ .compatible = "zinitix,bt554" },
+	{ .compatible = "zinitix,zt7650" },
 	{ .compatible = "zinitix,at100" },
 	{ }
 };

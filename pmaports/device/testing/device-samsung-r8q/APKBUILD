@@ -2,15 +2,18 @@
 maintainer=""
 pkgname=device-samsung-r8q
 pkgver=1
-pkgrel=0
+pkgrel=1
 pkgdesc="Samsung S20 Fe 5G"
 url="https://nura.eco"
 arch="aarch64"
 license="GPL-2.0-only"
 depends="
 	android-tools-mkbootimg
+	linux-firmware-ath11k
+	linux-firmware-qca
 	linux-postmarketos-qcom-sm8250
 	postmarketos-base
+	soc-qcom
 	"
 makedepends="devicepkg-dev"
 source="
@@ -28,6 +31,6 @@ package() {
 }
 
 sha512sums="
-1956b5039d164c0a61781e6bbdfef50719271d84e7c5979b07165f5299d30d6dbb035bed312a010b4df6911dfa57a0c532f7a78c1a1bc4094369bf1b0764ec3f  deviceinfo
-e70bae17df23dcaaaea0e2d3616556f04baa23f8ee1357785c0f539bf97282d8ddff53953e155b72689bb73beb38c2da3d08de2a61e866684edfa10a6593885d  modules-initfs
+556aa0915cdd1cfc1304be5e4403c9470dfb392df3f41d53f2c310188f5675f520049c7a46cd5f5f7fad9c91fc9d5d9d1e2d0f56665cb8690d258ab54eff7934  deviceinfo
+0856cd9ec4c4152fac3316ab6126f4c9a40353d3e1e1111563ec7f55a33c371bac9aaf7d47edcadb776e18d168d1ec2f0b37d323551b50c2ae942cf894c5c5a8  modules-initfs
 "

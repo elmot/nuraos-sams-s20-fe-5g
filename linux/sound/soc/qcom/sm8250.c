@@ -192,6 +192,8 @@ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
 		for_each_rtd_codec_dais(rtd, j, codec_dai) {
 			ret = snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
 			snd_soc_dai_set_sysclk(codec_dai, 0, TDM_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+			snd_soc_component_set_sysclk(codec_dai->component, 0, 0,
+						     TDM_BCLK_RATE, SND_SOC_CLOCK_IN);
 			if (ret < 0) {
 				dev_err(rtd->dev, "TDM fmt err:%d\n", ret);
 				return ret;
@@ -207,6 +209,8 @@ static int sm8250_snd_startup(struct snd_pcm_substream *substream)
 		for_each_rtd_codec_dais(rtd, j, codec_dai) {
 			ret = snd_soc_dai_set_fmt(codec_dai, codec_dai_fmt);
 			snd_soc_dai_set_sysclk(codec_dai, 0, TDM_BCLK_RATE, SNDRV_PCM_STREAM_PLAYBACK);
+			snd_soc_component_set_sysclk(codec_dai->component, 0, 0,
+						     TDM_BCLK_RATE, SND_SOC_CLOCK_IN);
 			if (ret < 0) {
 				dev_err(rtd->dev, "TDM fmt err:%d\n", ret);
 				return ret;
