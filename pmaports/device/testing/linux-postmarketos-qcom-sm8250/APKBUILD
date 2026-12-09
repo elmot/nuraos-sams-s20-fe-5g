@@ -5,7 +5,7 @@ maintainer="Jianhua Lu <lujianhua000@gmail.com>"
 _flavor="postmarketos-qcom-sm8250"
 pkgname=linux-$_flavor
 pkgver=7.3.0
-pkgrel=0
+pkgrel=1
 pkgdesc="Mainline kernel fork for SM8250"
 arch="aarch64"
 _carch="arm64"
@@ -95,5 +95,5 @@ package() {
 }
 
 sha512sums="
-c661cce75cfabc3996bfe7305e4da3d5bebc8ddc4c13bb43d787c6c7dea36566afe53a5fed61c521b8d95e4f6ee591667306608e81c967cf046259d0645da05d  config-postmarketos-qcom-sm8250.aarch64
+e00e86220b857a7d5db0e4b1989d7edc5ae5adbb378f8e51a129a5f4bd39f39ada67e3d29406bbfafc29aaac0f1208e80d8d36265e2972b8386190556106b29c  config-postmarketos-qcom-sm8250.aarch64
 "

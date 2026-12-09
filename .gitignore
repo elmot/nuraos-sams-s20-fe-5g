@@ -1,3 +1,6 @@
 activate.sh
 .config/
 .local/
+backups
+_android_kernel_samsung_sm8250/
+.idea
