@@ -1,0 +1,128 @@
+# Co-Maintainer: Achill Gilgenast (@achill) <achill@achill.org>
+maintainer="Aelin (@Aelin) <aelin@nura.eco>"
+pkgname=linux-postmarketos-mainline
+pkgver=7.4_rc6
+pkgrel=0
+_rel=${pkgver#*_p}
+_kver=${pkgver%_p*}
+_kver=${_kver//_/-}
+pkgdesc="Mainline Kernel"
+# armhf: pmbootstrap cannot dynamically choose a defconfig, so it ends up using multi_v7_defconfig which isn't correct
+# s390x: kconfigcheck is not ready for it yet
+arch="all !armhf !s390x"
+_flavor="mainline"
+url="https://kernel.org"
+license="GPL-2.0-only"
+options="
+	!check
+	!strip
+	!tracedeps
+	pmb:cross-native
+	pmb:generic-kernel
+	pmb:kconfigcheck-community
+	pmb:kconfigcheck-lockdown
+	pmb:kconfigcheck-selinux
+	pmb:kconfigcheck-uefi
+	pmb:kconfigcheck-virt
+"
+makedepends="
+	bash
+	bison
+	clang
+	clang-libclang
+	diffutils
+	elfutils-dev
+	findutils
+	flex
+	grep
+	kmod
+	linux-headers
+	lld
+	llvm
+	openssl-dev
+	pahole
+	perl
+	postmarketos-installkernel
+	python3
+	rust
+	rust-bindgen
+	rust-src
+	rustfmt
+	sed
+	zstd
+"
+
+# powerpc boot wrapper patches:
+# Necessary for compilation without cross GCC in PATH, cherry-picked from
+# Nathan's fork, he does not have time to upstream them right now but would be
+# happy if someone else did:
+# https://lore.kernel.org/linuxppc-dev/aXs8sgAcci9FKKpx@luna/
+source="
+	$pkgname-$pkgver.tar.gz::https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git/snapshot/linux-${pkgver/_/-}.tar.gz
+
+	0001-WIP-arch-powerpc-boot-Support-LLVM-1-in-wrapper-scri.patch
+	0002-WIP-arch-powerpc-boot-Add-z-norelro.patch
+
+	config-mainline.aarch64
+	config-mainline.armv7
+	config-mainline.loongarch64
+	config-mainline.ppc64le
+	config-mainline.riscv64
+	config-mainline.x86_64
+"
+builddir="$srcdir/linux-${pkgver/_/-}"
+
+case "$CARCH" in
+	aarch64*) _carch="arm64" ;;
+	arm*) _carch="arm" ;;
+	loongarch*) _carch="loongarch" ;;
+	ppc*) _carch="powerpc" ;;
+	riscv*) _carch="riscv" ;;
+	s390x) _carch="s390" ;;
+	x86) _carch="i386" ;;
+	x86_64) _carch="x86_64" ;;
+esac
+
+prepare() {
+	default_prepare
+	cp "$srcdir/config-$_flavor.$CARCH" .config
+}
+
+build() {
+	unset LDFLAGS
+	make ARCH="$_carch" LLVM=1 \
+		KBUILD_BUILD_VERSION="$((pkgrel + 1 ))-$_flavor"
+}
+
+package() {
+	local _install
+	case "$CARCH" in
+		arm*|aarch64|riscv*) _install="zinstall dtbs_install" ;;
+		*) _install="install" ;;
+	esac
+
+	make modules_install $_install \
+		ARCH="$_carch" \
+		LLVM=1 \
+		INSTALL_PATH="$pkgdir"/boot \
+		INSTALL_MOD_PATH="$pkgdir"/usr \
+		INSTALL_MOD_STRIP=1 \
+		INSTALL_DTBS_PATH="$pkgdir"/boot/dtbs
+
+	rm -f "$pkgdir"/usr/lib/modules/*/build "$pkgdir"/usr/lib/modules/*/source
+
+	install -Dm644 "$builddir"/include/config/kernel.release \
+		"$pkgdir"/usr/share/kernel/"$_flavor"/kernel.release
+}
+
+sha512sums="
+181dd5b622c2a78f13d18cd870281538c60b8ad1fa5705230cadf2a01c567ee69e0651ab80cef1e128598752557e07f4513b02b70bd1c54f48a9a66f50a8784d  linux-postmarketos-mainline-7.4_rc6.tar.gz
+1f11df2480e9f691573283597160b4c806e492cdca4825f3acb3afb70bde43abfab487bcde1f5553b431a702a0039479d041b0ce7859970e706b5a51d2ad8fb0  0001-WIP-arch-powerpc-boot-Support-LLVM-1-in-wrapper-scri.patch
+302c20c85559fc9b3b2420ed25be1bfbb76c87f2a470e4141c32e9542cf1f5c6b3b5a7847231a3eaa0f6bc0e5942d0c1599e807175dcf5e63469704c3d6adde3  0002-WIP-arch-powerpc-boot-Add-z-norelro.patch
+eca6b92d3b927b10cc282e30bd921d388e9c7a5e78eb27dbd8fb222b3ba3ee535e85bcde25ec0272112b24a5f7108b39af2ca2ff085880660b0e0550c23b24b7  config-mainline.aarch64
+9f67e51586fca39375c851f9e9226e61ad7f44dcfbf9f6cca2b14b49fc87036accee5ffc1d2e8ed86179748054d1ccee09c3a2c9725f6af1a46a724c3f1d134e  config-mainline.armv7
+f556970ba8daffec9008c6f6efad506d6ec117e94daf66c729afd89faa39a7690d55554b599a97947a2aa330790a4ed1831df3373981c3fac2d8541c2a5e1368  config-mainline.loongarch64
+7a075910834c343060acaf645932f012126f033cc05497b87f293177c4d60f81995d7143e46ef1ddefd003b21f62b6b990d5ba24d575dad0f3118f24cfc27500  config-mainline.ppc64le
+4f6155958296cb61755fb178721cad8f38a9bc3d55997fea8e2ef47b113ffd2d5cb8854c9fda59a896b0efd6f4e8fb1ffa39c01a8403bb66af034d3fc4a2c5ff  config-mainline.riscv64
+5e6a25c72c2c300fc44998dafd547eb826eb06f828da21c9107e4cd35e57330f3af4e94a9762a7dfa54476e2eebca21e41286f47756df3ced899bb2ed592a1ac  config-mainline.x86_64
+"
