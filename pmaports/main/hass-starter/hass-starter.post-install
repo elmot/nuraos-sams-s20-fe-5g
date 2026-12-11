@@ -1,0 +1,6 @@
+#!/bin/sh
+_user=$(awk -F: '$3 == 10000 { print $1 }' /etc/passwd)
+if [ -n "$_user" ]; then
+	addgroup "$_user" docker || true
+fi
+exit 0

@@ -1,0 +1,17 @@
+[Unit]
+Description=Home Assistant Kiosk Browser
+After=homeassistant.service graphical.target
+Wants=homeassistant.service
+
+[Service]
+Type=simple
+User=10000
+Environment=HOME=/home/user
+Environment=XDG_RUNTIME_DIR=/run/user/10000
+Environment=DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/10000/bus
+ExecStart=/usr/libexec/hass-kiosk-run
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=graphical.target

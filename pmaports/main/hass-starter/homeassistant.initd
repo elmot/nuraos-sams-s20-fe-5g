@@ -1,0 +1,26 @@
+#!/sbin/openrc-run
+
+name="Home Assistant"
+description="Home Assistant Docker container (host network)"
+
+depend() {
+	need docker
+	after net
+}
+
+start() {
+	ebegin "Starting Home Assistant"
+	_i=0
+	while [ "$_i" -lt 30 ] && ! docker info >/dev/null 2>&1; do
+		_i=$((_i + 1))
+		sleep 1
+	done
+	docker start homeassistant >/dev/null
+	eend $?
+}
+
+stop() {
+	ebegin "Stopping Home Assistant"
+	docker stop -t 30 homeassistant >/dev/null
+	eend $?
+}

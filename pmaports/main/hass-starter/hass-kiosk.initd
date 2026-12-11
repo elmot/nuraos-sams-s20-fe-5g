@@ -1,0 +1,14 @@
+#!/sbin/openrc-run
+
+name="Home Assistant Kiosk"
+description="Chromium kiosk for Home Assistant (top 3/4 screen)"
+
+command="/usr/libexec/hass-kiosk-run"
+command_user="user"
+command_background="yes"
+pidfile="/run/${RC_SVCNAME}.pid"
+
+depend() {
+	need homeassistant
+	after tinydm
+}

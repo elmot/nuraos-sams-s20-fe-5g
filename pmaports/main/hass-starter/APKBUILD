@@ -1,0 +1,68 @@
+# Maintainer:
+pkgname=hass-starter
+pkgver=1
+pkgrel=5
+pkgdesc="Home Assistant Docker container auto-starter and kiosk"
+url="https://nura.eco"
+arch="noarch"
+license="GPL-2.0-or-later"
+depends="docker chromium wvkbd-mobintl"
+options="!check"
+subpackages="
+	$pkgname-openrc
+	$pkgname-systemd
+	"
+install="
+	$pkgname.post-install
+	$pkgname.post-upgrade
+	"
+source="
+	99-hass-kiosk.conf
+	hass-kiosk-run
+	hass-kiosk.initd
+	hass-kiosk.service
+	hass-prepare.sh
+	homeassistant.initd
+	homeassistant.service
+	"
+
+package() {
+	install -Dm644 "$srcdir"/99-hass-kiosk.conf \
+		-t "$pkgdir"/etc/sway/config.d/
+	install -Dm755 "$srcdir"/hass-kiosk-run \
+		-t "$pkgdir"/usr/libexec/
+	install -Dm755 "$srcdir"/hass-prepare.sh \
+		-t "$pkgdir"/usr/sbin/
+}
+
+openrc() {
+	pkgdesc="$pkgdesc (OpenRC)"
+	install_if="$pkgname=$pkgver-r$pkgrel openrc"
+	depends="$pkgname=$pkgver-r$pkgrel docker-openrc openrc e2fsprogs-extra cloud-utils-growpart"
+
+	install -Dm755 "$srcdir"/homeassistant.initd \
+		"$subpkgdir"/etc/init.d/homeassistant
+	install -Dm755 "$srcdir"/hass-kiosk.initd \
+		"$subpkgdir"/etc/init.d/hass-kiosk
+}
+
+systemd() {
+	pkgdesc="$pkgdesc (systemd)"
+	install_if="$pkgname=$pkgver-r$pkgrel systemd"
+	depends="$pkgname=$pkgver-r$pkgrel systemd"
+
+	install -Dm644 "$srcdir"/homeassistant.service \
+		-t "$subpkgdir"/usr/lib/systemd/system/
+	install -Dm644 "$srcdir"/hass-kiosk.service \
+		-t "$subpkgdir"/usr/lib/systemd/system/
+}
+
+sha512sums="
+6b44ec227e31c4759db00390f57891f00ab4a52b8bc7bae2b759d341653d963a7cf7c0baa2230ea8d2de589091e009464379505927c9b853d14cd8435abf6d74  99-hass-kiosk.conf
+a601a42f242945c922f2c422f3d6774b8161d8328278e92a69e500fdf31d85da7de97d45067c0b46e2c8e6190bf4f3f03e133cb694d11a5ed8cadfdcee19896b  hass-kiosk-run
+f401ea1fcf25d74453216ee7e8ad0c0c29f066630d4654f7b9f4ffce3023dc9f180b3c373d87ab7fce5f6b3f88d630089fbf67ac387b628eab01da7d2db2cf2a  hass-kiosk.initd
+5c328b4ee30827c849ebb077948b742d85dc55c45cbbd8ea3dd6bbd6c449ff91ea5a8355c0c00dcb241ec31bb1b655f22289d43b65c286c5994655c8e5d2c67d  hass-kiosk.service
+3cb55ff304230e23eab6cb182eac31ac450917386a736cf1179d89d7c795218ba6961ee3591a1c3eff4cf7e19b8e55270c7427f299417eaca5d536aad98cbc77  hass-prepare.sh
+bf4fe52c7e33bcd8f914c30f67e28dd89bafe87bb9ea12f9ca3d267f43a3267fe510a10ff8c342ae98f7d00e3998bb93560f9d5795070778f388d659880ca0c6  homeassistant.initd
+4b897bd9cd1e4a2ab6a4e7d8e5bb17c905aba36ff5e33f408e3c43d667d297321b88d56dce3915e38d0ef550eeec88ad6c61f79ca37e3a04da55ee5a63e17b6a  homeassistant.service
+"
