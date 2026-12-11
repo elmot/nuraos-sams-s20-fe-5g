@@ -981,3 +981,11 @@
 		vddpcie1p8-supply = <&vreg_pmu_pcie_1p8>;
 	};
 };
+
+&lpass_tlmm {
+	status = "disabled";
+};
+
+&vamacro {
+	status = "disabled";
+};

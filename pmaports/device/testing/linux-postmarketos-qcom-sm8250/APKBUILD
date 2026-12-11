@@ -5,7 +5,7 @@ maintainer="Jianhua Lu <lujianhua000@gmail.com>"
 _flavor="postmarketos-qcom-sm8250"
 pkgname=linux-$_flavor
 pkgver=7.3.0
-pkgrel=4
+pkgrel=5
 pkgdesc="Mainline kernel fork for SM8250"
 arch="aarch64"
 _carch="arm64"
@@ -96,6 +96,6 @@ package() {
 }
 
 sha512sums="
-a278460900e8198ecf241e17018b3e7e9d57a01d9de8b98e085f480dd34a8432bdbffba766077805fb1e71f853f00238ebe1d05425fcbb02e89524acebbdfbe8  config-postmarketos-qcom-sm8250.aarch64
+08cc2362fbd29ea3b9ac7d1fd3e56927f0375062784b080b17c98f58d57fefacd7e807dc29e1d31aad3194ef6a1ac21df931cfcb7cafff12e24e2fa2b792b47a  config-postmarketos-qcom-sm8250.aarch64
 cb18e0de098e0ccd9e7b6642d96ed23e9d617ae348a6245eac25c0d28c6c7604af582c58a32e70f1114568def6524613d967f4e91b89fe71c68c5a4abce69a32  0001-ufs-qcom-disable-WriteBooster.patch
 "
