@@ -6,7 +6,7 @@ pkgdesc="Home Assistant Docker container auto-starter and kiosk"
 url="https://nura.eco"
 arch="noarch"
 license="GPL-2.0-or-later"
-depends="bluez docker chromium wvkbd-mobintl"
+depends="at-spi2-core bluez docker firefox onboard xrandr"
 options="!check"
 subpackages="
 	$pkgname-openrc
@@ -17,18 +17,24 @@ install="
 	$pkgname.post-upgrade
 	"
 source="
-	99-hass-kiosk.conf
+	10_hass_onboard.gschema.override
+	firefox-user.js
 	hass-kiosk-run
 	hass-kiosk.initd
 	hass-kiosk.service
 	hass-prepare.sh
 	homeassistant.initd
 	homeassistant.service
+	i3-kiosk.conf
 	"
 
 package() {
-	install -Dm644 "$srcdir"/99-hass-kiosk.conf \
-		-t "$pkgdir"/etc/sway/config.d/
+	install -Dm644 "$srcdir"/i3-kiosk.conf \
+		"$pkgdir"/etc/xdg/i3/config
+	install -Dm644 "$srcdir"/10_hass_onboard.gschema.override \
+		-t "$pkgdir"/usr/share/glib-2.0/schemas/
+	install -Dm644 "$srcdir"/firefox-user.js \
+		"$pkgdir"/usr/share/hass-kiosk/user.js
 	install -Dm755 "$srcdir"/hass-kiosk-run \
 		-t "$pkgdir"/usr/libexec/
 	install -Dm755 "$srcdir"/hass-prepare.sh \
@@ -58,11 +64,13 @@ systemd() {
 }
 
 sha512sums="
-6b44ec227e31c4759db00390f57891f00ab4a52b8bc7bae2b759d341653d963a7cf7c0baa2230ea8d2de589091e009464379505927c9b853d14cd8435abf6d74  99-hass-kiosk.conf
-a601a42f242945c922f2c422f3d6774b8161d8328278e92a69e500fdf31d85da7de97d45067c0b46e2c8e6190bf4f3f03e133cb694d11a5ed8cadfdcee19896b  hass-kiosk-run
+160fe62732ef77d7aeed581946c29521de03ee2a2315206cbde90cdbd9bb160762478967d6626f8b52b1794ed2646ca2152efb7271d7e42e8c28b7616b4ba850  10_hass_onboard.gschema.override
+f2f8820518106557548bb4d75428e41ca5fe679df5c5468677a2a3c21ee454c8339bdd2c2ce7b52fc488499f0d6295f4be8c691f98ed4e50244b429f564745e0  firefox-user.js
+3daeb633b961a409aae6a709734c1f05d046752194b38eb3ffa18383b9b1a23248eee5a669684cf38206d7956ecb211d7b17f8080dab3421c429578ffa6f7a03  hass-kiosk-run
 f401ea1fcf25d74453216ee7e8ad0c0c29f066630d4654f7b9f4ffce3023dc9f180b3c373d87ab7fce5f6b3f88d630089fbf67ac387b628eab01da7d2db2cf2a  hass-kiosk.initd
 5c328b4ee30827c849ebb077948b742d85dc55c45cbbd8ea3dd6bbd6c449ff91ea5a8355c0c00dcb241ec31bb1b655f22289d43b65c286c5994655c8e5d2c67d  hass-kiosk.service
 eb0000ad1b391de107d4a3d892e61d2c815d1323d7c411ce27b0dfcc8c2158ecc37a4614d95a630d3a2d5cb11435279554ce20847f0c2cff0c207884106f8e9b  hass-prepare.sh
 430700f967bb38c38c658044447033df271bd14ea03b28347837278a59a8503156a649ae896c2f299d88447a477157c0c95fdc04545a146b02a873e4491a424c  homeassistant.initd
 33c598d31e3d2bf88a9fc818f579c7a75793957e1d9f6ad27ca2226706f89ff822853281ab24fc94aa599ac5c4af2507b8a33879562aeda02ca71c6974ae8321  homeassistant.service
+b32c23c8cb0bae4e1a5cb02b20e78ef795b32df1040cf20f0d5215615927a88fbc70f4af6ca54866b9192732055f7564385b7ed608d29562bfc701d6f296e5de  i3-kiosk.conf
 "
