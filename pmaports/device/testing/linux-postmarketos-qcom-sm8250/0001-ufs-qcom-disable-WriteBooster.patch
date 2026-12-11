@@ -1,0 +1,41 @@
+From: Elmot <elijah.mot@gmail.com>
+Subject: [PATCH] scsi: ufs: ufs-qcom: disable WriteBooster
+
+Some SM8250 UFS chips (such as on Samsung Galaxy S20 FE 5G / r8q) reject
+reading dCurWriteBoosterBufferSize (QUERY_ATTR_IDN_CURR_WB_BUFF_SIZE,
+idn 31) with QUERY_RESULT_INVALID_IDN (0xfd / -EINVAL), causing
+ufshcd_wb_curr_buff_threshold_check() to spam dmesg on every runtime PM
+cycle.
+
+Disable UFSHCD_CAP_WB_EN and UFSHCD_CAP_WB_WITH_CLK_SCALING in ufs-qcom.
+
+---
+ drivers/ufs/host/ufs-qcom.c | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/ufs/host/ufs-qcom.c b/drivers/ufs/host/ufs-qcom.c
+index 111111111111..222222222222 100644
+--- a/drivers/ufs/host/ufs-qcom.c
++++ b/drivers/ufs/host/ufs-qcom.c
+@@ -1409,9 +1409,8 @@ static void ufs_qcom_set_caps(struct ufs_hba *hba)
+ 	struct ufs_qcom_host *host = ufshcd_get_variant(hba);
+ 
+ 	hba->caps |= UFSHCD_CAP_CLK_GATING | UFSHCD_CAP_HIBERN8_WITH_CLK_GATING;
+-	hba->caps |= UFSHCD_CAP_CLK_SCALING | UFSHCD_CAP_WB_WITH_CLK_SCALING;
++	hba->caps |= UFSHCD_CAP_CLK_SCALING;
+ 	hba->caps |= UFSHCD_CAP_AUTO_BKOPS_SUSPEND;
+-	hba->caps |= UFSHCD_CAP_WB_EN;
+ 	hba->caps |= UFSHCD_CAP_AGGR_POWER_COLLAPSE;
+ 	hba->caps |= UFSHCD_CAP_RPM_AUTOSUSPEND;
+ 
+@@ -1702,7 +1701,7 @@ static int ufs_qcom_init(struct ufs_hba *hba)
+ 		/* Failure is non-fatal */
+ 		dev_warn(dev, "Failed to configure the testbus %d\n", err);
+ 
+-	hba->caps |= UFSHCD_CAP_WB_EN;
++	/* WriteBooster disabled due to QUERY_RESULT_INVALID_IDN on idn 31 */
+ 
+ 	ufs_qcom_advertise_quirks(hba);
+ 	host->hba->quirks &= ~UFSHCD_QUIRK_REINIT_AFTER_MAX_GEAR_SWITCH;
+-- 
+2.43.0

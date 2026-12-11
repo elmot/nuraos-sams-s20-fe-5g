@@ -9,11 +9,15 @@ arch="aarch64"
 license="GPL-2.0-only"
 depends="
 	android-tools-mkbootimg
+	chrony
 	linux-firmware-ath11k
 	linux-firmware-qca
+	linux-firmware-qcom
 	linux-postmarketos-qcom-sm8250
+	msm-firmware-loader
 	openssh
 	postmarketos-base
+	reboot-mode
 	soc-qcom
 	"
 makedepends="devicepkg-dev"
@@ -39,7 +43,7 @@ package() {
 
 openrc() {
 	install_if="$pkgname=$pkgver-r$pkgrel openrc"
-	depends="openssh-server-common openssh openrc"
+	depends="openssh-server-common openssh chrony-openrc openrc"
 
 	mkdir -p "$subpkgdir"
 }
