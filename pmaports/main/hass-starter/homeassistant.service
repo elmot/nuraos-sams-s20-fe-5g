@@ -1,7 +1,7 @@
 [Unit]
 Description=Home Assistant Docker Container
-After=docker.service network-online.target
-Wants=network-online.target
+After=docker.service network-online.target bluetooth.service
+Wants=network-online.target bluetooth.service
 Requires=docker.service
 
 [Service]

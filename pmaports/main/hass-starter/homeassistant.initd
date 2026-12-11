@@ -4,8 +4,8 @@ name="Home Assistant"
 description="Home Assistant Docker container (host network)"
 
 depend() {
-	need docker
-	after net
+	need docker dbus
+	after net bluetooth
 }
 
 start() {

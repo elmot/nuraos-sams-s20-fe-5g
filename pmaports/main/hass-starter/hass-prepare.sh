@@ -99,6 +99,8 @@ install_container() {
 setup_homeassistant() {
 	mkdir -p /var/lib/homeassistant
 	install_container homeassistant "ghcr.io/home-assistant/home-assistant:stable" \
+		--cap-add=NET_ADMIN \
+		--cap-add=NET_RAW \
 		-e "TZ=$TZ_VAL" \
 		-v /var/lib/homeassistant:/config \
 		-v /run/dbus:/run/dbus:ro
@@ -163,6 +165,9 @@ install_docker
 if command -v chronyd >/dev/null 2>&1; then
 	enable_service chronyd || true
 fi
+
+enable_service dbus || true
+enable_service bluetooth || true
 
 setup_mosquitto
 setup_zigbee2mqtt
