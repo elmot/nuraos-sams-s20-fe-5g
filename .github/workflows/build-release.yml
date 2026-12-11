@@ -1,0 +1,104 @@
+name: Build and Release Firmware
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Release tag name (used for manual runs; defaults to build-<run_number>)"
+        required: false
+        default: ""
+      user_password:
+        description: "Default user password for pmbootstrap install"
+        required: false
+        default: "147147"
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Free disk space on runner
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/android /usr/share/swift
+          sudo apt-get clean
+          df -h
+
+      - name: Set up QEMU for aarch64
+        uses: docker/setup-qemu-action@v3
+        with:
+          platforms: arm64
+
+      - name: Install host dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            binfmt-support \
+            git \
+            openssl \
+            python3 \
+            python3-venv \
+            qemu-user-static
+
+      - name: Install pmbootstrap
+        run: |
+          ./1_install-tools.sh
+
+      - name: Configure pmbootstrap
+        run: |
+          yes "" | ./2_config.sh
+
+      - name: Build firmware image and packages
+        env:
+          USER_PASSWORD: ${{ inputs.user_password || '147147' }}
+        run: |
+          ./3_build.sh --password "$USER_PASSWORD"
+
+      - name: Export images and collect release assets
+        run: |
+          . ./activate.sh
+          EXPORT_DIR="${RUNNER_TEMP}/pmos-export"
+          ASSETS_DIR="${RUNNER_TEMP}/release-assets"
+          mkdir -p "$EXPORT_DIR" "$ASSETS_DIR"
+
+          pmbootstrap export "$EXPORT_DIR"
+          pmbootstrap shutdown
+
+          # Dereference symlinks created by pmbootstrap export for .img files
+          find "$EXPORT_DIR" \( -type f -o -type l \) -name "*.img" -exec cp -L {} "$ASSETS_DIR/" \;
+
+          # Collect built custom APKs
+          find .local/var/pmbootstrap/packages -type f -name "*.apk" -exec cp {} "$ASSETS_DIR/" \;
+
+          (cd "$ASSETS_DIR" && sha256sum * > SHA256SUMS.txt)
+          ls -lh "$ASSETS_DIR"
+
+      - name: Determine release tag
+        id: tag
+        run: |
+          if [ "${{ github.event_name }}" = "push" ]; then
+            echo "tag=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          elif [ -n "${{ inputs.release_tag }}" ]; then
+            echo "tag=${{ inputs.release_tag }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=build-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: "Samsung S20 FE 5G (${{ steps.tag.outputs.tag }})"
+          generate_release_notes: true
+          files: |
+            ${{ runner.temp }}/release-assets/*.img
+            ${{ runner.temp }}/release-assets/*.apk
+            ${{ runner.temp }}/release-assets/SHA256SUMS.txt
