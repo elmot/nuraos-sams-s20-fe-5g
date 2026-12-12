@@ -14,13 +14,14 @@ cat > $XDG_CONFIG_HOME/pmbootstrap_v3.cfg <<EOF
 work = $WORK_DIR
 aports = $APORTS_DIR
 device = samsung-r8q
+extra_packages = hass-starter
 user = user
 ui = i3wm
 channel = edge
 locale = en_US
 hostname = sams-r8q
 jobs = 10
-timezone = Europe/Helsinki
+timezone = UTC
 
 [providers]
 postmarketos-base-ui-audio-backend = postmarketos-base-ui-audio-backend-pipewire

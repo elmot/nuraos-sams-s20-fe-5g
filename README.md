@@ -4,7 +4,7 @@ Give your **Samsung Galaxy S20 FE 5G** (`r8q`, Qualcomm Snapdragon 865 / SM8250)
 Built with [**Nura** (aka **postmarketOS**)](https://nura.eco/) 
 on [**Alpine Linux**](https://alpinelinux.org/) 
 and running **Linux kernel 7.3.0**, this port is aimed 
-at running [**Docker**](https://www.docker.com/) and [**Home Assistant**](https://www.home-assistant.io/)—using a simple 4-step build-and-flash workflow.
+at running [**Docker**](https://www.docker.com/) and [**Home Assistant**](https://www.home-assistant.io/)—ready to flash from prebuilt GitHub Releases using `fastboot` (or build from source—see [DEVELOPMENT.md](DEVELOPMENT.md)).
 
 > **Disclaimer:** AI was widely used in creating this project. While I do not agree with NuraOS's [AI restrictions](https://docs.nura.eco/policies-and-processes/development/ai-policy.html), I respect them—this repository is maintained as an **independent fork** and is not intended to be upstreamed to mainline NuraOS.
 
@@ -24,7 +24,7 @@ at running [**Docker**](https://www.docker.com/) and [**Home Assistant**](https:
 > **Screen Layout Note:** My test device has a cracked bottom quarter of the screen, 
 > so the kiosk script uses an **XRandR 1.5 virtual monitor** (`TOP`) to restrict the X11 display area 
 > to the **top 3/4 of the screen** (`1080x1800` at `+0+0`, DPI `192`). 
-> If your screen is intact—or cracked in a different area—edit or remove the `xrandr --setmonitor` line in the [hass-kiosk-run](pmaports/main/hass-starter/hass-kiosk-run) launch script inside [`pmaports/main/hass-starter`](pmaports/main/hass-starter) before building.
+> If your screen is intact—or cracked in a different area—edit or remove the `xrandr --setmonitor` line in `/usr/libexec/hass-kiosk-run` on the phone (or before building; see [DEVELOPMENT.md](DEVELOPMENT.md)).
 
 ## What `hass-starter` Includes
 
@@ -47,33 +47,14 @@ Home Assistant setup scripts and service definitions live in [`pmaports/main/has
 
 ### Prerequisites
 
-* A Linux computer (**Debian** or **Ubuntu** recommended)
-* A Samsung Galaxy S20 FE 5G (Snapdragon 865, codename `r8q`) and an USB-C cable
+* A **Samsung Galaxy S20 FE 5G** (Snapdragon 865, codename `r8q`) with an **unlocked bootloader**, **root**, and **TWRP** installed, plus a USB-C cable
+* **[Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools)** (`fastboot` / `adb`) installed on your PC (Linux, macOS, or Windows)
+* **Windows only:** **[Samsung Android USB Driver](https://developer.samsung.com/android-usb-driver)** installed so Windows detects the phone over USB
+* A `.7z` extractor (such as [7-Zip](https://www.7-zip.org/) on Windows or `7z` on Linux/macOS)
 
-### A. Build the Image on Your PC
+### A. Prepare the Phone
 
-1. Install build tools
-
-```bash
-./1_install-tools.sh
-```
-
-2. Configure the build:
-
-```bash
-./2_config.sh
-```
-
-* Set your username (`user` is recommended) and choose a password.
-* Under additional packages, select `hass-starter`.
-
-3. Build the image *(takes ~1 hour)*:
-
-```bash
-./3_build.sh
-```
-
-### B. Prepare the Phone *(while the build runs)*
+An **unlocked, rooted phone with TWRP** is required before flashing:
 
 1. Unlock the bootloader (`r8q` / `SM-G781B`):
    * Follow the **Pre-Install Instructions** in the [LineageOS Wiki for `r8q`](https://wiki.lineageos.org/devices/r8q/install/variant2/) (OEM unlock, Download Mode, and `vbmeta` flashing).
@@ -85,21 +66,33 @@ Home Assistant setup scripts and service definitions live in [`pmaports/main/has
    * [XDA: Samsung Galaxy S20 FE Forum](https://xdaforums.com/c/samsung-galaxy-s20-fe.11391/)
 3. Reboot the phone into **fastboot mode**.
 
-### C. Flash & Boot
+### B. Download & Extract the Release Images
 
-1. Flash the image to the phone:
+1. Download the latest `samsung-r8q-images-*.7z` archive from the repository's **Releases** page (and optionally verify it against `SHA256SUMS.txt`).
+2. Extract the `.7z` archive into a local folder—it contains `boot.img` and `samsung-r8q.img`.
+
+### C. Flash with `fastboot` & Boot
+
+1. Connect the phone in **fastboot mode** via USB-C and verify it is detected:
 
 ```bash
-./4_flash.sh
+fastboot devices
 ```
 
-2. Reboot the phone by holding **Vol-** + **Power**.
+2. Flash the boot and rootfs images from the extracted folder:
+
+```bash
+fastboot flash boot boot.img
+fastboot flash userdata samsung-r8q.img
+```
+
+3. Reboot the phone (`fastboot reboot` or hold **Vol-** + **Power**).
 
 ### D. First-Boot Setup & Home Assistant
 
 1. Connect via SSH over USB
 
-Once the phone has booted, using the password you set earlier:
+Once the phone has booted, connect using the default credentials (`user`, password `147147` for prebuilt GitHub Releases—change it afterwards with `passwd`):
 
 ```bash
 ssh user@172.16.42.1
@@ -111,8 +104,8 @@ ssh user@172.16.42.1
 sudo nmtui
 ```
 
-3. Wait for time sync 
- 
+3. Wait for time sync
+
 Check `date` until it returns the actual current date and time.
 
 4. Run the Home Assistant setup script:
@@ -122,3 +115,7 @@ sudo hass-prepare.sh
 ```
 
 5. Reboot the phone when it finishes and enjoy your new home server!
+
+## Building from Source & Development
+
+To build custom images locally using the helper scripts (`1_install-tools.sh` – `4_flash.sh`) or modify packages, see [DEVELOPMENT.md](DEVELOPMENT.md).
