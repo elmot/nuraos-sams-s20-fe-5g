@@ -41,6 +41,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
+            7zip \
             binfmt-support \
             git \
             openssl \
@@ -62,25 +63,6 @@ jobs:
         run: |
           ./3_build.sh --password "$USER_PASSWORD"
 
-      - name: Export images and collect release assets
-        run: |
-          . ./activate.sh
-          EXPORT_DIR="${RUNNER_TEMP}/pmos-export"
-          ASSETS_DIR="${RUNNER_TEMP}/release-assets"
-          mkdir -p "$EXPORT_DIR" "$ASSETS_DIR"
-
-          pmbootstrap export "$EXPORT_DIR"
-          pmbootstrap shutdown
-
-          # Dereference symlinks created by pmbootstrap export for .img files
-          find "$EXPORT_DIR" \( -type f -o -type l \) -name "*.img" -exec cp -L {} "$ASSETS_DIR/" \;
-
-          # Collect built custom APKs
-          find .local/var/pmbootstrap/packages -type f -name "*.apk" -exec cp {} "$ASSETS_DIR/" \;
-
-          (cd "$ASSETS_DIR" && sha256sum * > SHA256SUMS.txt)
-          ls -lh "$ASSETS_DIR"
-
       - name: Determine release tag
         id: tag
         run: |
@@ -92,6 +74,27 @@ jobs:
             echo "tag=build-${{ github.run_number }}" >> "$GITHUB_OUTPUT"
           fi
 
+      - name: Export images and collect release assets
+        env:
+          RELEASE_TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          . ./activate.sh
+          EXPORT_DIR="${RUNNER_TEMP}/pmos-export"
+          ASSETS_DIR="${RUNNER_TEMP}/release-assets"
+          mkdir -p "$EXPORT_DIR" "$ASSETS_DIR"
+
+          pmbootstrap export "$EXPORT_DIR"
+          pmbootstrap shutdown
+
+          # Compress exported .img files into a single .7z archive at maximum compression
+          7z a -t7z -mx=9 -bd "$ASSETS_DIR/samsung-r8q-images-${RELEASE_TAG}.7z" "$EXPORT_DIR"/*.img
+
+          # Collect built custom APKs
+          find .local/var/pmbootstrap/packages -type f -name "*.apk" -exec cp {} "$ASSETS_DIR/" \;
+
+          (cd "$ASSETS_DIR" && sha256sum * > SHA256SUMS.txt)
+          ls -lh "$ASSETS_DIR"
+
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
@@ -99,6 +102,6 @@ jobs:
           name: "Samsung S20 FE 5G (${{ steps.tag.outputs.tag }})"
           generate_release_notes: true
           files: |
-            ${{ runner.temp }}/release-assets/*.img
+            ${{ runner.temp }}/release-assets/*.7z
             ${{ runner.temp }}/release-assets/*.apk
             ${{ runner.temp }}/release-assets/SHA256SUMS.txt
