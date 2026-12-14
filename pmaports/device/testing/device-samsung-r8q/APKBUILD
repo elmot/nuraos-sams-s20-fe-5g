@@ -2,7 +2,7 @@
 maintainer=""
 pkgname=device-samsung-r8q
 pkgver=1
-pkgrel=3
+pkgrel=4
 pkgdesc="Samsung S20 Fe 5G"
 url="https://nura.eco"
 arch="aarch64"
@@ -28,6 +28,7 @@ install="
 	"
 source="
 	80-sshd.preset
+	90-powerkey.conf
 	deviceinfo
 	modules-initfs
 	"
@@ -45,7 +46,8 @@ openrc() {
 	install_if="$pkgname=$pkgver-r$pkgrel openrc"
 	depends="openssh-server-common openssh chrony-openrc openrc"
 
-	mkdir -p "$subpkgdir"
+	install -Dm644 "$srcdir"/90-powerkey.conf \
+		-t "$subpkgdir"/etc/elogind/logind.conf.d/
 }
 
 systemd() {
@@ -54,10 +56,13 @@ systemd() {
 
 	install -Dm644 "$srcdir"/80-sshd.preset \
 		-t "$subpkgdir"/usr/lib/systemd/system-preset/
+	install -Dm644 "$srcdir"/90-powerkey.conf \
+		-t "$subpkgdir"/etc/systemd/logind.conf.d/
 }
 
 sha512sums="
 e6788a261275040ef0af9d4fb4c9a4f5dc9669650755383da34e350b2ab72a3b578bb41eaa62751eafbbe152ddee9ea4f9ce98f6bcccdf34a9c13ec4477833b2  80-sshd.preset
+c4c3d07fe99527dc55bddb19bd07cc8e99898c4ccdc2d5ee49dffd202264c81050a24d5c6e2b4ed4cd3b0c6395664f899d9bc49d5f8567008a46b467ea23a9cc  90-powerkey.conf
 5cbbb40fa43c87104224ce1505a59741936fe81b27485a2fb304fa48fc60609c36c8f125a90bbaf87f01406f804e79d28f0ba8a51f6785969a3790cf79c18d2c  deviceinfo
 0856cd9ec4c4152fac3316ab6126f4c9a40353d3e1e1111563ec7f55a33c371bac9aaf7d47edcadb776e18d168d1ec2f0b37d323551b50c2ae942cf894c5c5a8  modules-initfs
 "
